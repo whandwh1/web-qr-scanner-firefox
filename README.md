@@ -27,14 +27,18 @@ Firefox / Zen 正式版只装已签名的扩展，两条路：
 
 **A. 走 AMO 自签名（推荐，一次签好长期可用）**
 
+凭据放在仓库外，脚本不会把密钥写进日志：
+
 ```bash
-npx web-ext sign --channel unlisted \
-  --api-key "$AMO_JWT_ISSUER" --api-secret "$AMO_JWT_SECRET" \
-  --artifacts-dir dist
+# 1) 在 https://addons.mozilla.org/developers/addon/api/key/ 生成一对凭据
+# 2) 写入 ~/.workbuddy/.secrets/amo.env
+#    AMO_JWT_ISSUER=user:1234567:123
+#    AMO_JWT_SECRET=<64 位十六进制>
+bash tools/sign.sh          # 或 npm run sign
 ```
 
-拿到签名的 `.xpi` 后，在 `about:addons` → 齿轮 → **从文件安装附加组件** 即可永久安装。
-（API key 在 https://addons.mozilla.org/developers/addon/api/key/ 申请，unlisted 不会公开上架。）
+签名成功的 `.xpi` 在 `dist/`，在 `about:addons` → 齿轮 → **从文件安装附加组件** 即可永久安装。
+（unlisted 渠道不会公开上架，只有你手里的 xpi 能装。）
 
 **B. 关掉签名校验（仅部分构建有效）**
 

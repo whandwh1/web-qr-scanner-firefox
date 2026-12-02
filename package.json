@@ -7,7 +7,7 @@
   "scripts": {
     "build": "node tools/build-xpi.mjs",
     "lint": "web-ext lint --source-dir . --ignore-files \"dist/**\" \"tools/**\" \"demo/**\"",
-    "sign": "web-ext sign --channel unlisted --artifacts-dir dist"
+    "sign": "bash tools/sign.sh"
   },
   "devDependencies": {
     "web-ext": "^8.0.0"
