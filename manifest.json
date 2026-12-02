@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "网页二维码扫描器 · WB QR Scanner (Firefox)",
+  "name": "网页二维码扫描器 · WB QR Scanner",
   "version": "1.0.0",
   "description": "一键扫描网页中的二维码：自动识别链接、百度网盘地址与提取码，支持右键单图识别、截屏识别。",
   "browser_specific_settings": {

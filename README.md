@@ -25,7 +25,17 @@
 
 Firefox / Zen 正式版只装已签名的扩展，两条路：
 
-**A. 走 AMO 自签名（推荐，一次签好长期可用）**
+**A. 直接装已签名的包（省事）**
+
+本仓 release 里已有一份签好的包：
+
+```
+https://github.com/whandwh1/web-qr-scanner-firefox/releases/download/v1.0.0/web-qr-scanner-firefox-1.0.0-signed.xpi
+```
+
+下载后 `about:addons` → 齿轮 → **从文件安装附加组件** → 选这个 xpi。已签名，重启浏览器后依然保留。
+
+**B. 自己重新签（改了代码之后）**
 
 凭据放在仓库外，脚本不会把密钥写进日志：
 
@@ -37,8 +47,11 @@ Firefox / Zen 正式版只装已签名的扩展，两条路：
 bash tools/sign.sh          # 或 npm run sign
 ```
 
-签名成功的 `.xpi` 在 `dist/`，在 `about:addons` → 齿轮 → **从文件安装附加组件** 即可永久安装。
-（unlisted 渠道不会公开上架，只有你手里的 xpi 能装。）
+签名成功的 `.xpi` 在 `dist/`（文件名是 AMO 分配的 ID 前缀）。unlisted 渠道不会公开上架，只有你手里的 xpi 能装。
+
+> **注意：** 一个版本号只能签一次。改完代码要把 `manifest.json` 的 `version` 加一（1.0.0 → 1.0.1），否则 AMO 会拒绝。
+
+> **名称里为什么没有「Firefox」：** AMO 不允许扩展名包含 Mozilla / Firefox 商标（会被拒 `Add-on names cannot contain the Mozilla or Firefox trademarks`），所以清单里的 `name` 是「网页二维码扫描器 · WB QR Scanner」；仓库名和文档照旧写 Firefox / Zen。
 
 **B. 关掉签名校验（仅部分构建有效）**
 
