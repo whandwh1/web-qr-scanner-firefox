@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>网页二维码扫描</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="hd">
+      <span class="logo"></span>
+      <div class="hd-txt">
+        <h1>网页二维码扫描</h1>
+        <p>识别页面中的二维码 · 自动补全提取码</p>
+      </div>
+    </header>
+
+    <div class="actions">
+      <button id="btnScan" class="btn primary" title="扫描当前页面全部图片/画布中的二维码">扫描本页</button>
+      <button id="btnShot" class="btn" title="截取可见区域识别（可识别跨域图片、视频、画布渲染）">截屏识别</button>
+      <button id="btnPanel" class="btn ghost" title="在页面右上角显示结果面板">页内面板</button>
+    </div>
+
+    <div id="status" class="status">准备就绪</div>
+
+    <ul id="results" class="results"></ul>
+
+    <footer class="ft">
+      <label class="chk"><input type="checkbox" id="autoCopy" /> 自动复制首条</label>
+      <label class="chk"><input type="checkbox" id="autoScan" /> 打开即扫描</label>
+      <span class="ver">v1.0.0</span>
+    </footer>
+  </div>
+
+  <script src="lib/jsQR.js"></script>
+  <script src="lib/qr-core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

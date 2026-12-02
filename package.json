@@ -1,0 +1,15 @@
+{
+  "name": "web-qr-scanner-firefox",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "网页二维码扫描器 · Firefox / Zen 扩展",
+  "scripts": {
+    "build": "node tools/build-xpi.mjs",
+    "lint": "web-ext lint --source-dir . --ignore-files \"dist/**\" \"tools/**\" \"demo/**\"",
+    "sign": "web-ext sign --channel unlisted --artifacts-dir dist"
+  },
+  "devDependencies": {
+    "web-ext": "^8.0.0"
+  }
+}
